@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'angles.dart';
+import 'sidereal.dart';
 
 /// Equatorial coordinates in degrees; [distance] in AU (0 if unknown).
 class Equatorial {
@@ -55,5 +56,42 @@ abstract final class Coordinates {
   static double refraction(double h) {
     final r = 1.02 / tanD(h + 10.3 / (h + 5.11)); // arcminutes
     return (r + 0.0019279) / 60;
+  }
+
+  /// Precesses J2000.0 equatorial coordinates to the mean equinox of [jde]
+  /// (Meeus ch. 21, rigorous method). Proper motion and nutation excluded.
+  static Equatorial precessFromJ2000(Equatorial eq, double jde) {
+    final t = (jde - 2451545.0) / 36525;
+    const toRad = degToRad / 3600;
+    final zeta =
+        (2306.2181 * t + 0.30188 * t * t + 0.017998 * t * t * t) * toRad;
+    final z = (2306.2181 * t + 1.09468 * t * t + 0.018203 * t * t * t) * toRad;
+    final theta =
+        (2004.3109 * t - 0.42665 * t * t - 0.041833 * t * t * t) * toRad;
+    final a0 = eq.ra * degToRad, d0 = eq.dec * degToRad;
+    final a = math.cos(d0) * math.sin(a0 + zeta);
+    final b =
+        math.cos(theta) * math.cos(d0) * math.cos(a0 + zeta) -
+        math.sin(theta) * math.sin(d0);
+    final c =
+        math.sin(theta) * math.cos(d0) * math.cos(a0 + zeta) +
+        math.cos(theta) * math.sin(d0);
+    return Equatorial(
+      normalize360((math.atan2(a, b) + z) * radToDeg),
+      math.asin(c) * radToDeg,
+      eq.distance,
+    );
+  }
+
+  /// Altitude in degrees of [eq] for an observer at [longitude] (east
+  /// positive) and [latitude] at UT Julian Day [jdUt], using mean sidereal time.
+  static double altitude(
+    Equatorial eq,
+    double jdUt,
+    double longitude,
+    double latitude,
+  ) {
+    final lst = Sidereal.meanGreenwich(jdUt) + longitude;
+    return equatorialToHorizontal(eq, lst, latitude).altitude;
   }
 }

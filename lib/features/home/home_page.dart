@@ -4,6 +4,7 @@ import '../calculators/calculators.dart';
 import '../calculators/new_tools.dart';
 import '../dof/dof_page.dart';
 import '../gear/gear_page.dart';
+import '../milkyway/milky_way_page.dart';
 import '../moon/moon_page.dart';
 import '../sun/sun_page.dart';
 
@@ -93,6 +94,12 @@ final _tools = <_Tool>[
     'Guide number range and aperture',
     Icons.flash_on,
     (_) => const FlashPage(),
+  ),
+  _Tool(
+    'Milky Way',
+    'Core visibility window and Moon interference',
+    Icons.blur_on,
+    (_) => const MilkyWayPage(),
   ),
   _Tool(
     'Camera database',

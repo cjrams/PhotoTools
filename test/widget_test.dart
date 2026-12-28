@@ -5,6 +5,7 @@ import 'package:phototools/features/calculators/new_tools.dart';
 import 'package:phototools/data/gear.dart';
 import 'package:phototools/data/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:phototools/features/milkyway/milky_way_page.dart';
 import 'package:phototools/features/moon/moon_page.dart';
 import 'package:phototools/features/sun/sun_page.dart';
 import 'package:phototools/main.dart';
@@ -117,6 +118,34 @@ void main() {
     expect(
       tester.widget<Text>(find.byKey(const Key('Image scale'))).data,
       '${(206265 / 600 * pitch).toStringAsFixed(2)} ″/px',
+    );
+  });
+
+  testWidgets('Milky Way page reports a window in July and none in December', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(home: MilkyWayPage(initialDate: DateTime(2026, 7, 14))),
+    );
+    expect(find.text('Peak core altitude'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('verdict'))).data,
+      contains('Moon'),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MilkyWayPage(
+          key: const Key("dec"),
+          initialDate: DateTime(2026, 12, 21),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Peak core altitude'), findsNothing);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('verdict'))).data,
+      contains('not visible'),
     );
   });
 }

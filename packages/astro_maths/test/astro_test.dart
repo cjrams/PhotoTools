@@ -3,6 +3,7 @@ import 'package:test/test.dart';
 
 // Reference values are Meeus' worked examples (Astronomical Algorithms, 2nd ed.).
 void main() {
+  precessionAndMilkyWay();
   test('Ex. 7.a Julian Day', () {
     expect(Julian.fromCalendar(1957, 10, 4.81), closeTo(2436116.31, 1e-6));
     expect(Julian.fromCalendar(333, 1, 27.5), closeTo(1842713.0, 1e-6));
@@ -147,6 +148,74 @@ void main() {
       );
       expect(r.rise, isNotNull);
       expect(r.set, isNotNull);
+    });
+  });
+}
+
+void precessionAndMilkyWay() {
+  group('Precession and Milky Way', () {
+    test('Ex. 21.b theta Persei to 2028 Nov 13.19 TD', () {
+      final jde = Julian.fromCalendar(2028, 11, 13.19);
+      // J2000 position already corrected for proper motion, as in the book.
+      const eq = Equatorial(41.054063, 49.227750);
+      final p = Coordinates.precessFromJ2000(eq, jde);
+      expect(p.ra, closeTo(41.547214, 1e-4));
+      expect(p.dec, closeTo(49.348483, 1e-4));
+    });
+
+    test('precession to J2000 is identity', () {
+      final p = Coordinates.precessFromJ2000(
+        const Equatorial(120.5, -30.25),
+        Julian.j2000,
+      );
+      expect(p.ra, closeTo(120.5, 1e-9));
+      expect(p.dec, closeTo(-30.25, 1e-9));
+    });
+
+    test(
+      'Madrid summer night has a core window, Moon-free in new moon week',
+      () {
+        final w = MilkyWayVisibility.bestWindow(
+          dayUtc: DateTime.utc(2026, 7, 14),
+          longitude: -3.7038,
+          latitude: 40.4168,
+        );
+        expect(w, isNotNull);
+        expect(w!.duration.inMinutes, greaterThan(60));
+        expect(w.peakAltitude, closeTo(21, 2.5)); // 90 - 40.4 - 29 + small
+        expect(w.start.isBefore(w.end), isTrue);
+      },
+    );
+
+    test('no core window at Madrid at the winter solstice', () {
+      expect(
+        MilkyWayVisibility.bestWindow(
+          dayUtc: DateTime.utc(2026, 12, 21),
+          longitude: -3.7038,
+          latitude: 40.4168,
+        ),
+        isNull,
+      );
+    });
+
+    test('southern site has a long, high window in July', () {
+      final w = MilkyWayVisibility.bestWindow(
+        dayUtc: DateTime.utc(2026, 7, 14),
+        longitude: -70.4,
+        latitude: -30.2,
+      );
+      expect(w!.duration.inHours, greaterThanOrEqualTo(6));
+      expect(w.peakAltitude, greaterThan(80));
+    });
+
+    test('Moon fraction near 0 at 2026-07-14 new moon', () {
+      final w = MilkyWayVisibility.bestWindow(
+        dayUtc: DateTime.utc(2026, 7, 14),
+        longitude: -70.4,
+        latitude: -30.2,
+      )!;
+      expect(w.moonIlluminatedFraction, lessThan(0.1));
+      expect(w.isMoonFriendly, isTrue);
     });
   });
 }
