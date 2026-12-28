@@ -16,6 +16,11 @@ Astronomical algorithms are implemented from Jean Meeus' *Astronomical Algorithm
 flutter pub get
 flutter test                                   # app tests
 flutter test integration_test -d macos         # runs the real app on macOS
+flutter test integration_test -d <ios-simulator-id | emulator-5554>   # iOS / Android emulators
+# web: start chromedriver (npx @puppeteer/browsers install chromedriver@stable), then
+chromedriver --port=4444 &
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d web-server --browser-name=chrome --headless
+# Linux and Windows integration tests run only on their own OS (not locally on macOS)
 (cd packages/optical_maths && dart test)       # optical formulas (legacy PhotoDroid parity)
 (cd packages/astro_maths && dart test)         # Meeus worked examples
 flutter run -d chrome
