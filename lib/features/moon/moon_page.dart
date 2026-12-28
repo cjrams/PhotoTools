@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/settings.dart';
 import '../../widgets/labeled_slider.dart';
+import '../../widgets/location_button.dart';
 
 String _t(DateTime? t) {
   if (t == null) return '—';
@@ -95,6 +96,15 @@ class _MoonPageState extends State<MoonPage> {
                     _saveLocation();
                   },
                 ),
+              ),
+              LocationButton(
+                onLocated: (a, o) {
+                  setState(() {
+                    lat.text = a.toStringAsFixed(4);
+                    lon.text = o.toStringAsFixed(4);
+                  });
+                  _saveLocation();
+                },
               ),
             ],
           ),

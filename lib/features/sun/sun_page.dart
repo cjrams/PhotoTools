@@ -2,6 +2,7 @@ import 'package:astro_maths/astro_maths.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/settings.dart';
+import '../../widgets/location_button.dart';
 
 class SunPage extends StatefulWidget {
   const SunPage({super.key, this.initialDate});
@@ -96,6 +97,15 @@ class _SunPageState extends State<SunPage> {
                     _saveLocation();
                   },
                 ),
+              ),
+              LocationButton(
+                onLocated: (a, o) {
+                  setState(() {
+                    _lat.text = a.toStringAsFixed(4);
+                    _lon.text = o.toStringAsFixed(4);
+                  });
+                  _saveLocation();
+                },
               ),
             ],
           ),

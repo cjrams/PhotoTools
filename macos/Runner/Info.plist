@@ -28,5 +28,9 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Used to compute Sun, Moon and Milky Way times for where you are.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Used to compute Sun, Moon and Milky Way times for where you are.</string>
 </dict>
 </plist>

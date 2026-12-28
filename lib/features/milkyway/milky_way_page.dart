@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/settings.dart';
 import '../../widgets/labeled_slider.dart';
+import '../../widgets/location_button.dart';
 
 String _ymd(DateTime d) =>
     '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -91,6 +92,15 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
                     _saveLocation();
                   },
                 ),
+              ),
+              LocationButton(
+                onLocated: (a, o) {
+                  setState(() {
+                    lat.text = a.toStringAsFixed(4);
+                    lon.text = o.toStringAsFixed(4);
+                  });
+                  _saveLocation();
+                },
               ),
             ],
           ),

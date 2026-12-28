@@ -8,7 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:phototools/features/milkyway/milky_way_page.dart';
 import 'package:phototools/features/moon/moon_page.dart';
 import 'package:phototools/features/sun/sun_page.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:phototools/main.dart';
+import 'package:phototools/widgets/location_button.dart';
 
 void main() {
   testWidgets('home lists tools and opens DoF calculator', (tester) async {
@@ -147,5 +149,47 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('verdict'))).data,
       contains('not visible'),
     );
+  });
+
+  testWidgets('location button reports position or shows the error', (
+    tester,
+  ) async {
+    double? lat, lon;
+    var fail = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LocationButton(
+            onLocated: (a, o) {
+              lat = a;
+              lon = o;
+            },
+            locate: () async {
+              if (fail) throw 'Location permission denied.';
+              return Position(
+                latitude: 41.5,
+                longitude: 2.1,
+                timestamp: DateTime(2026),
+                accuracy: 1000,
+                altitude: 0,
+                altitudeAccuracy: 0,
+                heading: 0,
+                headingAccuracy: 0,
+                speed: 0,
+                speedAccuracy: 0,
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byIcon(Icons.my_location));
+    await tester.pump();
+    expect([lat, lon], [41.5, 2.1]);
+
+    fail = true;
+    await tester.tap(find.byIcon(Icons.my_location));
+    await tester.pump();
+    expect(find.text('Location permission denied.'), findsOneWidget);
   });
 }
