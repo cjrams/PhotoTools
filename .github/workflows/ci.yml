@@ -109,6 +109,7 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           script: flutter test integration_test
 
   integration-web:
