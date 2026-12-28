@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phototools/features/calculators/calculators.dart';
 import 'package:phototools/features/calculators/new_tools.dart';
 import 'package:phototools/data/gear.dart';
+import 'package:phototools/data/settings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:phototools/features/moon/moon_page.dart';
 import 'package:phototools/features/sun/sun_page.dart';
 import 'package:phototools/main.dart';
@@ -82,5 +84,39 @@ void main() {
     expect(a7.pixelPitchUm, closeTo(5.12, 0.02));
     expect(searchCameras('zwo').every((c) => c.brand == 'ZWO'), isTrue);
     expect(searchCameras('nonexistent'), isEmpty);
+  });
+
+  testWidgets('saved location and camera are restored', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'latitude': 51.5,
+      'longitude': -0.12,
+      'camera': 'ZWO ASI294MC',
+    });
+    final settings = await AppSettings.load();
+    await tester.pumpWidget(
+      SettingsScope(
+        settings: settings,
+        child: MaterialApp(home: SunPage(initialDate: DateTime(2026, 6, 21))),
+      ),
+    );
+    expect(find.widgetWithText(TextField, '51.5'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextField, '51.5'), '48.85');
+    expect(settings.latitude, 48.85);
+    expect(settings.longitude, -0.12);
+
+    await tester.pumpWidget(
+      SettingsScope(
+        settings: settings,
+        child: const MaterialApp(home: PixelResolutionPage()),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('ZWO ASI294MC'), findsOneWidget);
+    final pitch = settings.camera!.pixelPitchUm;
+    expect(
+      tester.widget<Text>(find.byKey(const Key('Image scale'))).data,
+      '${(206265 / 600 * pitch).toStringAsFixed(2)} ″/px',
+    );
   });
 }

@@ -1,6 +1,8 @@
 import 'package:astro_maths/astro_maths.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/settings.dart';
+
 class SunPage extends StatefulWidget {
   const SunPage({super.key, this.initialDate});
 
@@ -12,8 +14,24 @@ class SunPage extends StatefulWidget {
 
 class _SunPageState extends State<SunPage> {
   late DateTime _date = widget.initialDate ?? DateTime.now();
-  final _lat = TextEditingController(text: '40.4168');
-  final _lon = TextEditingController(text: '-3.7038');
+  late final TextEditingController _lat;
+  late final TextEditingController _lon;
+
+  @override
+  void initState() {
+    super.initState();
+    final settings = SettingsScope.maybeOf(context);
+    _lat = TextEditingController(text: '${settings?.latitude ?? 40.4168}');
+    _lon = TextEditingController(text: '${settings?.longitude ?? -3.7038}');
+  }
+
+  void _saveLocation() {
+    final la = double.tryParse(_lat.text);
+    final lo = double.tryParse(_lon.text);
+    if (la != null && lo != null) {
+      SettingsScope.maybeOf(context)?.setLocation(la, lo);
+    }
+  }
 
   RiseTransitSet _events(double? h0) => RiseTransitSetCalculator.compute(
     const Sun(),
@@ -58,7 +76,10 @@ class _SunPageState extends State<SunPage> {
                     signed: true,
                     decimal: true,
                   ),
-                  onChanged: (_) => setState(() {}),
+                  onChanged: (_) {
+                    setState(() {});
+                    _saveLocation();
+                  },
                 ),
               ),
               const SizedBox(width: 12),
@@ -70,7 +91,10 @@ class _SunPageState extends State<SunPage> {
                     signed: true,
                     decimal: true,
                   ),
-                  onChanged: (_) => setState(() {}),
+                  onChanged: (_) {
+                    setState(() {});
+                    _saveLocation();
+                  },
                 ),
               ),
             ],

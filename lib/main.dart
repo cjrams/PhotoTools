@@ -1,8 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/settings.dart';
 import 'features/home/home_page.dart';
 
-void main() => runApp(const PhotoToolsApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final settings = await AppSettings.load();
+  runApp(SettingsScope(settings: settings, child: const PhotoToolsApp()));
+}
 
 class PhotoToolsApp extends StatelessWidget {
   const PhotoToolsApp({super.key});

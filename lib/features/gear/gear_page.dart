@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/gear.dart';
+import '../../data/settings.dart';
 
 /// Searchable camera list. When opened with [pick] the selection is returned.
 class GearPage extends StatefulWidget {
@@ -66,21 +67,44 @@ Future<CameraSpec?> pickCamera(BuildContext context) => Navigator.of(context)
       MaterialPageRoute(builder: (_) => const GearPage(pick: true)),
     );
 
-class PickCameraButton extends StatelessWidget {
+/// Button that picks a camera, remembers it, and re-applies the remembered
+/// camera when the screen opens.
+class PickCameraButton extends StatefulWidget {
   const PickCameraButton({super.key, required this.onPicked});
 
   final ValueChanged<CameraSpec> onPicked;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.centerLeft,
-    child: OutlinedButton.icon(
-      icon: const Icon(Icons.photo_camera),
-      label: const Text('Pick camera'),
-      onPressed: () async {
-        final c = await pickCamera(context);
-        if (c != null) onPicked(c);
-      },
-    ),
-  );
+  State<PickCameraButton> createState() => _PickCameraButtonState();
+}
+
+class _PickCameraButtonState extends State<PickCameraButton> {
+  @override
+  void initState() {
+    super.initState();
+    final saved = SettingsScope.maybeOf(context)?.camera;
+    if (saved != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onPicked(saved);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.maybeOf(context);
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: OutlinedButton.icon(
+        icon: const Icon(Icons.photo_camera),
+        label: Text(settings?.camera?.name ?? 'Pick camera'),
+        onPressed: () async {
+          final c = await pickCamera(context);
+          if (c == null) return;
+          await settings?.setCamera(c);
+          widget.onPicked(c);
+        },
+      ),
+    );
+  }
 }

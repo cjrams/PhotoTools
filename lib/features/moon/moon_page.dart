@@ -1,6 +1,7 @@
 import 'package:astro_maths/astro_maths.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/settings.dart';
 import '../../widgets/labeled_slider.dart';
 
 String _t(DateTime? t) {
@@ -19,8 +20,24 @@ class MoonPage extends StatefulWidget {
 
 class _MoonPageState extends State<MoonPage> {
   late DateTime date = widget.initialDate ?? DateTime.now();
-  final lat = TextEditingController(text: '40.4168');
-  final lon = TextEditingController(text: '-3.7038');
+  late final TextEditingController lat;
+  late final TextEditingController lon;
+
+  @override
+  void initState() {
+    super.initState();
+    final settings = SettingsScope.maybeOf(context);
+    lat = TextEditingController(text: '${settings?.latitude ?? 40.4168}');
+    lon = TextEditingController(text: '${settings?.longitude ?? -3.7038}');
+  }
+
+  void _saveLocation() {
+    final la = double.tryParse(lat.text);
+    final lo = double.tryParse(lon.text);
+    if (la != null && lo != null) {
+      SettingsScope.maybeOf(context)?.setLocation(la, lo);
+    }
+  }
 
   DateTime _phase(MoonPhase p, DateTime from) {
     final year =
@@ -62,7 +79,10 @@ class _MoonPageState extends State<MoonPage> {
                 child: TextField(
                   controller: lat,
                   decoration: const InputDecoration(labelText: 'Latitude °N'),
-                  onChanged: (_) => setState(() {}),
+                  onChanged: (_) {
+                    setState(() {});
+                    _saveLocation();
+                  },
                 ),
               ),
               const SizedBox(width: 12),
@@ -70,7 +90,10 @@ class _MoonPageState extends State<MoonPage> {
                 child: TextField(
                   controller: lon,
                   decoration: const InputDecoration(labelText: 'Longitude °E'),
-                  onChanged: (_) => setState(() {}),
+                  onChanged: (_) {
+                    setState(() {});
+                    _saveLocation();
+                  },
                 ),
               ),
             ],
