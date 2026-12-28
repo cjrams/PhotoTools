@@ -20,7 +20,7 @@ flutter test integration_test -d <ios-simulator-id | emulator-5554>   # iOS / An
 # web: start chromedriver (npx @puppeteer/browsers install chromedriver@stable), then
 chromedriver --port=4444 &
 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d web-server --browser-name=chrome --headless
-# Linux and Windows integration tests run only on their own OS (not locally on macOS)
+# Linux and Windows: see docs/TESTING.md (run on their own OS or CI)
 (cd packages/optical_maths && dart test)       # optical formulas (legacy PhotoDroid parity)
 (cd packages/astro_maths && dart test)         # Meeus worked examples
 flutter run -d chrome
