@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phototools/features/calculators/calculators.dart';
 import 'package:phototools/features/calculators/new_tools.dart';
+import 'package:phototools/data/gear.dart';
 import 'package:phototools/features/moon/moon_page.dart';
 import 'package:phototools/features/sun/sun_page.dart';
 import 'package:phototools/main.dart';
@@ -56,5 +57,30 @@ void main() {
   testWidgets('ND screen shows factor for 6 stops', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: NdFilterPage()));
     expect(tester.widget<Text>(find.byKey(const Key('Factor'))).data, 'ND64');
+  });
+
+  testWidgets('picking a camera fills in pixel size', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: PixelResolutionPage()));
+    await tester.tap(find.text('Pick camera'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'ASI294');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ZWO ASI294MC'));
+    await tester.pumpAndSettle();
+    // 600 mm, 19.1 mm / 4144 px = 4.60 µm -> 206265/600*4.609 = 1.58e3 ″? (per µm)
+    final pitch = cameraCatalog
+        .firstWhere((c) => c.model == 'ASI294MC')
+        .pixelPitchUm;
+    expect(
+      tester.widget<Text>(find.byKey(const Key('Image scale'))).data,
+      '${(206265 / 600 * pitch).toStringAsFixed(2)} ″/px',
+    );
+  });
+
+  test('catalog pixel pitch', () {
+    final a7 = cameraCatalog.firstWhere((c) => c.model == 'A7 IV');
+    expect(a7.pixelPitchUm, closeTo(5.12, 0.02));
+    expect(searchCameras('zwo').every((c) => c.brand == 'ZWO'), isTrue);
+    expect(searchCameras('nonexistent'), isEmpty);
   });
 }

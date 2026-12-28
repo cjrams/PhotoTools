@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../calculators/calculators.dart';
 import '../calculators/new_tools.dart';
 import '../dof/dof_page.dart';
+import '../gear/gear_page.dart';
 import '../moon/moon_page.dart';
 import '../sun/sun_page.dart';
 
@@ -92,6 +93,12 @@ final _tools = <_Tool>[
     'Guide number range and aperture',
     Icons.flash_on,
     (_) => const FlashPage(),
+  ),
+  _Tool(
+    'Camera database',
+    'Sensor sizes and pixel pitch',
+    Icons.photo_camera,
+    (_) => const GearPage(),
   ),
 ];
 

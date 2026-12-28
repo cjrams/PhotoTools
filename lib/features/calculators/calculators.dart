@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:optical_maths/optical_maths.dart';
 
 import '../../widgets/labeled_slider.dart';
+import '../gear/gear_page.dart';
 
 const _stops = [1.4, 2.0, 2.8, 4.0, 5.6, 8.0, 11.0, 16.0, 22.0];
 const _isos = [100.0, 200.0, 400.0, 800.0, 1600.0, 3200.0, 6400.0];
@@ -30,6 +31,12 @@ class _FovState extends State<FieldOfViewPage> {
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        PickCameraButton(
+          onPicked: (c) => setState(() {
+            w = c.widthMm;
+            h = c.heightMm;
+          }),
+        ),
         LabeledSlider(
           label: 'Focal length (mm)',
           value: focal,
@@ -162,6 +169,9 @@ class _PixelState extends State<PixelResolutionPage> {
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        PickCameraButton(
+          onPicked: (c) => setState(() => pixel = c.pixelPitchUm),
+        ),
         LabeledSlider(
           label: 'Focal length (mm)',
           value: focal,

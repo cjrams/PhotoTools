@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:optical_maths/optical_maths.dart';
 
 import '../../widgets/labeled_slider.dart';
+import '../gear/gear_page.dart';
 import 'calculators.dart' show fmtTime;
 
 const _fStops = [1.4, 1.8, 2.0, 2.8, 4.0, 5.6, 8.0, 11.0, 16.0, 22.0];
@@ -137,6 +138,12 @@ class _StarTrailState extends State<StarTrailPage> {
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        PickCameraButton(
+          onPicked: (c) => setState(() {
+            crop = c.cropFactor.clamp(1.0, 3.0);
+            pixel = c.pixelPitchUm.clamp(1.0, 9.0);
+          }),
+        ),
         LabeledSlider(
           label: 'Focal length (mm)',
           value: focal,
