@@ -114,4 +114,35 @@ abstract final class MilkyWayVisibility {
       moonUpFraction: moonUp / n,
     );
   }
+
+  /// Scans nights from [fromUtc] (inclusive) for up to [searchDays] and
+  /// returns up to [count] nights that have a window. With [moonFriendly]
+  /// only nights where the Moon does not spoil the view are kept. A coarse
+  /// step keeps the scan cheap; results are keyed by the night's date.
+  static List<MapEntry<DateTime, MilkyWayWindow>> nextNights({
+    required DateTime fromUtc,
+    required double longitude,
+    required double latitude,
+    int count = 5,
+    int searchDays = 400,
+    bool moonFriendly = true,
+    double minAltitude = 10,
+  }) {
+    final out = <MapEntry<DateTime, MilkyWayWindow>>[];
+    final first = DateTime.utc(fromUtc.year, fromUtc.month, fromUtc.day);
+    for (var d = 0; d < searchDays && out.length < count; d++) {
+      final day = first.add(Duration(days: d));
+      final w = bestWindow(
+        dayUtc: day,
+        longitude: longitude,
+        latitude: latitude,
+        minAltitude: minAltitude,
+        stepMinutes: 15,
+      );
+      if (w != null && (!moonFriendly || w.isMoonFriendly)) {
+        out.add(MapEntry(day, w));
+      }
+    }
+    return out;
+  }
 }

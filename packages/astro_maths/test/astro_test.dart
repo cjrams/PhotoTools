@@ -154,6 +154,22 @@ void main() {
 
 void precessionAndMilkyWay() {
   group('Precession and Milky Way', () {
+    test(
+      'nextNights from winter finds the first moon-friendly night in spring',
+      () {
+        final nights = MilkyWayVisibility.nextNights(
+          fromUtc: DateTime.utc(2026, 12, 28),
+          longitude: -3.7,
+          latitude: 40.4,
+          count: 3,
+        );
+        expect(nights, hasLength(3));
+        expect(nights.first.key.isAfter(DateTime.utc(2027, 2, 1)), isTrue);
+        expect(nights.every((n) => n.value.isMoonFriendly), isTrue);
+        expect(nights[0].key.isBefore(nights[1].key), isTrue);
+      },
+    );
+
     test('Ex. 21.b theta Persei to 2028 Nov 13.19 TD', () {
       final jde = Julian.fromCalendar(2028, 11, 13.19);
       // J2000 position already corrected for proper motion, as in the book.

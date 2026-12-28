@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/settings.dart';
 import '../../widgets/labeled_slider.dart';
 
+String _ymd(DateTime d) =>
+    '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
 String _hm(DateTime t) {
   final l = t.toLocal();
   return '${l.hour.toString().padLeft(2, '0')}:${l.minute.toString().padLeft(2, '0')}';
@@ -126,6 +129,27 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
                 'Moon up during window':
                     '${(window.moonUpFraction * 100).toStringAsFixed(0)} %',
               },
+            ),
+          const SizedBox(height: 8),
+          Text(
+            'Next good nights from today',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          for (final n in MilkyWayVisibility.nextNights(
+            fromUtc: DateTime.now().toUtc(),
+            latitude: double.tryParse(lat.text) ?? 0,
+            longitude: double.tryParse(lon.text) ?? 0,
+          ))
+            ListTile(
+              key: const Key('next-night'),
+              dense: true,
+              title: Text(_ymd(n.key)),
+              subtitle: Text(
+                '${_hm(n.value.start)} – ${_hm(n.value.end)}, '
+                'peak ${n.value.peakAltitude.toStringAsFixed(0)}°, '
+                'Moon ${(n.value.moonIlluminatedFraction * 100).toStringAsFixed(0)} %',
+              ),
+              onTap: () => setState(() => date = n.key),
             ),
           const Padding(
             padding: EdgeInsets.only(top: 8),
