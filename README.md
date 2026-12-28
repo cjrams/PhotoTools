@@ -27,6 +27,7 @@ flutter run -d chrome
 - [x] Moon (Meeus ch. 47/48/49), full IAU 1980 nutation, moon/FOV/exposure/pixel/limiting-magnitude/min-distance screens
 - [x] New tools: EV, ND filter, 500/NPF star trails, timelapse, flash
 - [x] Camera database with picker on FOV, pixel resolution and star-trail screens
-- [ ] Milky Way/planets visibility, Sun/Moon AR planner, Bortle/weather, CI, l10n
+- [x] GitHub Actions CI (package tests, app tests, web build)
+- [ ] Milky Way/planets visibility, Sun/Moon AR planner, Bortle/weather, l10n
 
 Series tables (Moon ch. 47, nutation ch. 22) were transcribed programmatically from [soniakeys/meeus](https://github.com/soniakeys/meeus) (MIT, Copyright 2013 Sonia Keys); the algorithms themselves are written independently from the book.
