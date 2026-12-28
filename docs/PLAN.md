@@ -85,4 +85,5 @@ Unit tests per package, widget + golden tests, `flutter analyze`/`dart format`; 
 
 ## Progress
 Done: repo bootstrap, `optical_maths` (tested against legacy C++ values), `astro_maths` core + Sun + rise/transit/set (tested against Meeus examples 7.a, 12.a/b, 13.a, 22.a, 25.a), Material 3 shell with DoF and Sun screens, web build verified.
-Next: Moon (ch. 47/49, tables from open data), full IAU 1980 nutation, remaining legacy calculators (FOV, long exposure, min distance, pixel resolution, limiting magnitude, moon ephemerides), then new tools.
+Also done: Moon (ch. 47/48/49, tested on Meeus 47.a/48.a/49.a/49.b), full IAU 1980 nutation, all legacy calculators ported with screens.
+Next: new tools (EV, ND, NPF, golden/blue hour refinement, timelapse, gear DB, Milky Way, AR planner, flash, weather/Bortle), CI, l10n, persistence.

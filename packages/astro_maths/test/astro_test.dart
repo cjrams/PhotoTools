@@ -34,8 +34,11 @@ void main() {
     // 23°26'27.407"
     expect(Nutation.meanObliquity(jde), closeTo(23.4409464, 1e-6));
     final n = Nutation.arcsec(jde);
-    expect(n.dPsi, closeTo(-3.788, 0.6)); // low-accuracy series
-    expect(n.dEps, closeTo(9.443, 0.2));
+    expect(n.dPsi, closeTo(-3.788, 0.001));
+    expect(n.dEps, closeTo(9.443, 0.001));
+    final a = Nutation.approxArcsec(jde);
+    expect(a.dPsi, closeTo(-3.788, 0.6));
+    expect(Nutation.trueObliquity(jde), closeTo(23.4435694, 1e-6));
   });
 
   test('Ex. 13.a ecliptic -> equatorial', () {
@@ -89,5 +92,61 @@ void main() {
     expect(r.rise, isNull);
     expect(r.set, isNull);
     expect(r.transit, isNotNull);
+  });
+
+  group('Moon', () {
+    test('Ex. 47.a position 1992-04-12 0h TD', () {
+      final jde = Julian.fromCalendar(1992, 4, 12);
+      const moon = Moon();
+      final m = moon.ecliptic(jde);
+      expect(m.lon, closeTo(133.162655, 2e-5));
+      expect(m.lat, closeTo(-3.229126, 2e-5));
+      expect(m.distanceKm, closeTo(368409.7, 0.05));
+      final eq = moon.position(jde);
+      expect(eq.ra, closeTo(134.688470, 1e-4));
+      expect(eq.dec, closeTo(13.768368, 1e-4));
+      expect(Moon.parallax(m.distanceKm), closeTo(0.991990, 1e-5));
+    });
+
+    test('Ex. 48.a illuminated fraction 1992-04-12 0h TD', () {
+      expect(
+        const Moon().illuminatedFraction(Julian.fromCalendar(1992, 4, 12)),
+        closeTo(0.6786, 2e-3),
+      );
+    });
+
+    test('Ex. 49.a New Moon k=-283 (1977 Feb 18)', () {
+      expect(
+        MoonPhases.jdeForK(-283, MoonPhase.newMoon),
+        closeTo(2443192.65118, 2e-5),
+      );
+    });
+
+    test('Ex. 49.b Last Quarter k=544.75 (2044 Jan)', () {
+      expect(
+        MoonPhases.jdeForK(544.75, MoonPhase.lastQuarter),
+        closeTo(2467636.49186, 2e-5),
+      );
+    });
+
+    test('Full Moon 2026-12-24 near 01:28 UTC', () {
+      final jde = MoonPhases.jde(2026.98, MoonPhase.fullMoon);
+      final t = Julian.toDateTime(jde - Julian.deltaTForJd(jde) / 86400);
+      expect(
+        t.difference(DateTime.utc(2026, 12, 24, 1, 28)).inMinutes.abs(),
+        lessThan(10),
+      );
+    });
+
+    test('Moon rise/set uses parallax-aware h0', () {
+      final r = RiseTransitSetCalculator.compute(
+        const Moon(),
+        dayUtc: DateTime.utc(2026, 12, 28),
+        longitude: -3.7038,
+        latitude: 40.4168,
+      );
+      expect(r.rise, isNotNull);
+      expect(r.set, isNotNull);
+    });
   });
 }

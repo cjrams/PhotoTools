@@ -6,6 +6,7 @@ export 'src/angles.dart';
 export 'src/body.dart';
 export 'src/coordinates.dart';
 export 'src/julian.dart';
+export 'src/moon.dart';
 export 'src/nutation.dart';
 export 'src/rise_transit_set.dart';
 export 'src/sidereal.dart';

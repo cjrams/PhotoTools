@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phototools/features/calculators/calculators.dart';
+import 'package:phototools/features/moon/moon_page.dart';
 import 'package:phototools/features/sun/sun_page.dart';
 import 'package:phototools/main.dart';
 
@@ -22,5 +24,22 @@ void main() {
     );
     expect(find.text('Solar noon'), findsOneWidget);
     expect(find.text('—'), findsNothing);
+  });
+
+  testWidgets('moon page shows illumination and next phases', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: MoonPage(initialDate: DateTime(1992, 4, 12))),
+    );
+    expect(find.text('Illuminated'), findsOneWidget);
+    expect(find.text('Next full moon'), findsOneWidget);
+    expect(find.text('—'), findsNothing);
+  });
+
+  testWidgets('field of view page computes 50 mm / 36 mm', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: FieldOfViewPage()));
+    expect(
+      tester.widget<Text>(find.byKey(const Key('Horizontal'))).data,
+      '39.60°',
+    );
   });
 }

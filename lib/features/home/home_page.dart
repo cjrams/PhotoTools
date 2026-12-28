@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../calculators/calculators.dart';
 import '../dof/dof_page.dart';
+import '../moon/moon_page.dart';
 import '../sun/sun_page.dart';
 
 class _Tool {
@@ -23,6 +25,42 @@ final _tools = <_Tool>[
     'Sunrise, noon, sunset and twilight',
     Icons.wb_twilight,
     (_) => const SunPage(),
+  ),
+  _Tool(
+    'Moon',
+    'Phase, rise/set and next phases',
+    Icons.nightlight_round,
+    (_) => const MoonPage(),
+  ),
+  _Tool(
+    'Field of view',
+    'Angle of view and crop factor',
+    Icons.crop_free,
+    (_) => const FieldOfViewPage(),
+  ),
+  _Tool(
+    'Exposure equivalence',
+    'Long exposure with ISO/aperture changes',
+    Icons.timelapse,
+    (_) => const LongExposurePage(),
+  ),
+  _Tool(
+    'Pixel resolution',
+    'Arcseconds per pixel',
+    Icons.grid_on,
+    (_) => const PixelResolutionPage(),
+  ),
+  _Tool(
+    'Limiting magnitude',
+    'Faintest star for an exposure',
+    Icons.star_outline,
+    (_) => const LimitingMagnitudePage(),
+  ),
+  _Tool(
+    'Minimum distance',
+    'Distance to frame an object',
+    Icons.straighten,
+    (_) => const MinimumDistancePage(),
   ),
 ];
 
