@@ -15,6 +15,7 @@ Astronomical algorithms are implemented from Jean Meeus' *Astronomical Algorithm
 ```sh
 flutter pub get
 flutter test                                   # app tests
+flutter test integration_test -d macos         # runs the real app on macOS
 (cd packages/optical_maths && dart test)       # optical formulas (legacy PhotoDroid parity)
 (cd packages/astro_maths && dart test)         # Meeus worked examples
 flutter run -d chrome
