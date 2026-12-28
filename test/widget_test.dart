@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phototools/features/calculators/calculators.dart';
+import 'package:phototools/features/calculators/new_tools.dart';
 import 'package:phototools/features/moon/moon_page.dart';
 import 'package:phototools/features/sun/sun_page.dart';
 import 'package:phototools/main.dart';
@@ -41,5 +42,19 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('Horizontal'))).data,
       '39.60°',
     );
+  });
+
+  testWidgets('NPF screen shows rule results', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: StarTrailPage()));
+    // 24 mm, crop 1.5 -> 500/36 = 13.9 s
+    expect(
+      tester.widget<Text>(find.byKey(const Key('500 rule'))).data,
+      '13.9 s',
+    );
+  });
+
+  testWidgets('ND screen shows factor for 6 stops', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: NdFilterPage()));
+    expect(tester.widget<Text>(find.byKey(const Key('Factor'))).data, 'ND64');
   });
 }

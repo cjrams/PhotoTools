@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../calculators/calculators.dart';
+import '../calculators/new_tools.dart';
 import '../dof/dof_page.dart';
 import '../moon/moon_page.dart';
 import '../sun/sun_page.dart';
@@ -61,6 +62,36 @@ final _tools = <_Tool>[
     'Distance to frame an object',
     Icons.straighten,
     (_) => const MinimumDistancePage(),
+  ),
+  _Tool(
+    'Exposure value',
+    'EV100 for aperture, shutter and ISO',
+    Icons.exposure,
+    (_) => const EvPage(),
+  ),
+  _Tool(
+    'ND filter',
+    'Stops, density and exposure time',
+    Icons.filter_b_and_w,
+    (_) => const NdFilterPage(),
+  ),
+  _Tool(
+    'Star trails',
+    '500 and NPF rules',
+    Icons.auto_awesome,
+    (_) => const StarTrailPage(),
+  ),
+  _Tool(
+    'Timelapse',
+    'Frames, interval and clip length',
+    Icons.movie_filter,
+    (_) => const TimelapsePage(),
+  ),
+  _Tool(
+    'Flash',
+    'Guide number range and aperture',
+    Icons.flash_on,
+    (_) => const FlashPage(),
   ),
 ];
 
