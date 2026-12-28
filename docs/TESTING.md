@@ -59,7 +59,7 @@ flutter config --enable-windows-desktop
 flutter test integration_test -d windows
 ```
 
-### CI example for the desktop targets
+### CI (see .github/workflows/ci.yml for the live jobs; example for desktop)
 ```yaml
 integration-linux:
   runs-on: ubuntu-latest
