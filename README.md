@@ -10,3 +10,18 @@ See [docs/PLAN.md](docs/PLAN.md) for the implementation plan.
 
 ## Credits
 Astronomical algorithms are implemented from Jean Meeus' *Astronomical Algorithms* (2nd ed.). AA+ by PJ Naughter (http://www.naughter.com/aa.html) is used only as a numerical reference for tests; no AA+ source is included.
+
+## Development
+```sh
+flutter pub get
+flutter test                                   # app tests
+(cd packages/optical_maths && dart test)       # optical formulas (legacy PhotoDroid parity)
+(cd packages/astro_maths && dart test)         # Meeus worked examples
+flutter run -d chrome
+```
+
+## Status
+- [x] `optical_maths`: hyperfocal/DoF, FOV, long exposure, flash, pixel scale, limiting magnitude
+- [x] `astro_maths`: Julian Day, ΔT, sidereal time, nutation (low accuracy), Sun, rise/transit/set
+- [x] App shell (Material 3), Hyperfocal & DoF screen, Sun times screen
+- [ ] Moon (Meeus ch. 47/49 tables), full nutation series, remaining calculators, new tools

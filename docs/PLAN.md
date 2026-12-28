@@ -82,3 +82,7 @@ Unit tests per package, widget + golden tests, `flutter analyze`/`dart format`; 
 - Planets (Ch. 32/33, VSOP87 per planet), Pluto, satellites and other bodies are **not implemented now**. No planet data is bundled; "Milky Way / planets visibility" ships as Sun/Moon/Milky Way core only, planets added later.
 - Room for the future: an abstract `CelestialBody` interface (`Position positionAt(JulianDay jde)` → ecliptic/equatorial) implemented by `Sun` and `Moon`; rise/transit/set, alt/az and visibility code consume only this interface. Planets later = new `Planet` classes + a lazily-loaded data asset (`assets/ephemeris/vsop87_<planet>.json`), no changes to callers.
 - Tables live as const Dart or JSON assets per body, so unused bodies add zero app size.
+
+## Progress
+Done: repo bootstrap, `optical_maths` (tested against legacy C++ values), `astro_maths` core + Sun + rise/transit/set (tested against Meeus examples 7.a, 12.a/b, 13.a, 22.a, 25.a), Material 3 shell with DoF and Sun screens, web build verified.
+Next: Moon (ch. 47/49, tables from open data), full IAU 1980 nutation, remaining legacy calculators (FOV, long exposure, min distance, pixel resolution, limiting magnitude, moon ephemerides), then new tools.
