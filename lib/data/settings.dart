@@ -7,9 +7,13 @@ import 'gear.dart';
 /// last selected camera.
 class AppSettings extends ChangeNotifier {
   AppSettings._(this._prefs)
-    : latitude = _prefs.getDouble(_latKey) ?? 40.4168,
-      longitude = _prefs.getDouble(_lonKey) ?? -3.7038,
+    : latitude = _prefs.getDouble(_latKey) ?? AppSettings.defaultLatitude,
+      longitude = _prefs.getDouble(_lonKey) ?? AppSettings.defaultLongitude,
       cameraName = _prefs.getString(_cameraKey);
+
+  /// Default observer location: Barcelona.
+  static const defaultLatitude = 41.3874;
+  static const defaultLongitude = 2.1686;
 
   static const _latKey = 'latitude';
   static const _lonKey = 'longitude';

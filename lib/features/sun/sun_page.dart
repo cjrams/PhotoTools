@@ -22,8 +22,12 @@ class _SunPageState extends State<SunPage> {
   void initState() {
     super.initState();
     final settings = SettingsScope.maybeOf(context);
-    _lat = TextEditingController(text: '${settings?.latitude ?? 40.4168}');
-    _lon = TextEditingController(text: '${settings?.longitude ?? -3.7038}');
+    _lat = TextEditingController(
+      text: '${settings?.latitude ?? AppSettings.defaultLatitude}',
+    );
+    _lon = TextEditingController(
+      text: '${settings?.longitude ?? AppSettings.defaultLongitude}',
+    );
   }
 
   void _saveLocation() {

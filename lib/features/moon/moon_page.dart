@@ -28,8 +28,12 @@ class _MoonPageState extends State<MoonPage> {
   void initState() {
     super.initState();
     final settings = SettingsScope.maybeOf(context);
-    lat = TextEditingController(text: '${settings?.latitude ?? 40.4168}');
-    lon = TextEditingController(text: '${settings?.longitude ?? -3.7038}');
+    lat = TextEditingController(
+      text: '${settings?.latitude ?? AppSettings.defaultLatitude}',
+    );
+    lon = TextEditingController(
+      text: '${settings?.longitude ?? AppSettings.defaultLongitude}',
+    );
   }
 
   void _saveLocation() {
